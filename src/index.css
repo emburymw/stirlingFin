@@ -1,43 +1,76 @@
+/* =========================================================
+   Stirling Financial — "Alpine Night" theme
+   Deep ink backgrounds, champagne gold accents, bold uppercase
+   display type, and a topographic contour / ridge-line motif.
+   ========================================================= */
+
 :root {
-  /* Light grey base, soft gold accents, brand blue */
-  --text: #5c5e64;
-  --text-h: #3a3f47;
-  --bg: #e0e2e6;
-  --bg-elevated: #e8eaee;
-  --border: #cfd3db;
-  --code-bg: #e2e4e8;
-  --social-bg: rgba(255, 255, 255, 0.55);
-  --shadow:
-    rgba(45, 55, 70, 0.08) 0 10px 24px -4px, rgba(45, 55, 70, 0.04) 0 4px 8px -2px;
+  /* Ink (dark) scale */
+  --ink: #0a1822;
+  --ink-2: #102431;
+  --ink-3: #18334a;
+  --ink-deep: #06111a;
 
-  --brand-blue: #003153;
-  --header-blue: #002844;
-  --blue: #4d7391;
-  --blue-deep: #003153;
-  --blue-bg: rgba(0, 49, 83, 0.14);
-  --link: #1a5578;
-  --link-hover: #003153;
+  /* Champagne gold */
+  --gold: #c8a24a;
+  --gold-light: #e6cf8f;
+  --gold-pale: #f1e4bd;
+  --gold-text: #7d5f1c; /* gold for small text on light backgrounds (AA) */
 
-  --site-max-width: 1126px;
-  --site-content-width: 1040px;
-  --site-gutter: clamp(16px, 3vw, 36px);
+  /* Light surfaces */
+  --bone: #f5f2eb;
+  --bone-2: #ebe5d8;
+  --paper: #fffdf8;
+  --line: #ddd5c4;
 
-  --gold: #c6a86a;
-  --gold-soft: #dcc48f;
-  --gold-bg: rgba(198, 168, 106, 0.18);
-  --gold-border: rgba(180, 145, 75, 0.45);
-  --on-gold: #2e2922;
+  /* Text */
+  --text: #3d4852;
+  --text-h: var(--ink);
+  --text-muted: #66717b;
+  --text-on-dark: rgba(234, 240, 244, 0.8);
+  --text-on-dark-h: #ffffff;
 
-  --accent: var(--gold);
-  --accent-bg: var(--gold-bg);
-  --accent-border: var(--gold-border);
+  --link: #1d4f6e;
+  --link-hover: var(--ink);
 
-  --sans: 'Source Sans 3', 'Segoe UI', Roboto, sans-serif;
-  --heading: 'Barlow', 'Segoe UI', Roboto, sans-serif;
+  /* Layout */
+  --site-max-width: 1200px;
+  --prose-width: 52rem;
+  --site-gutter: clamp(20px, 4vw, 48px);
+  --header-h: 76px;
+  --radius: 18px;
+  --radius-sm: 12px;
+
+  --shadow-sm: 0 2px 6px rgba(10, 24, 34, 0.06);
+  --shadow: 0 18px 40px -18px rgba(10, 24, 34, 0.35), 0 4px 10px -4px rgba(10, 24, 34, 0.08);
+
+  /* Signature motifs */
+  --contour: repeating-radial-gradient(
+    circle at 88% 18%,
+    transparent 0 26px,
+    rgba(200, 162, 74, 0.11) 26px 27px
+  );
+  --ridge: polygon(
+    0 0,
+    100% 0,
+    100% calc(100% - 2.2vw),
+    91% calc(100% - 3.6vw),
+    83% calc(100% - 1.2vw),
+    72% calc(100% - 4.4vw),
+    61% calc(100% - 1.6vw),
+    52% calc(100% - 3vw),
+    41% 100%,
+    30% calc(100% - 3.8vw),
+    19% calc(100% - 1.4vw),
+    9% calc(100% - 3.2vw),
+    0 calc(100% - 1vw)
+  );
+
+  --sans: 'Cabin', 'Segoe UI', Roboto, sans-serif;
+  --heading: 'Gabarito', 'Segoe UI', Roboto, sans-serif;
   --mono: ui-monospace, Consolas, monospace;
 
-  font: 18px/140% var(--sans);
-  letter-spacing: 0.01em;
+  font: 17px/1.6 var(--sans);
   color-scheme: light;
   color: var(--text);
   font-synthesis: none;
@@ -50,11 +83,16 @@
   }
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
 body {
   margin: 0;
   min-height: 100svh;
-  position: relative;
-  background: var(--bg);
+  background: var(--bone);
   overflow-x: hidden;
 }
 
@@ -62,90 +100,81 @@ body.mobile-nav-open {
   overflow: hidden;
 }
 
-/* Viewport-sized wash (same stops as former home hero); fixed so it does not stretch on long pages */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-  background: linear-gradient(
-    165deg,
-    var(--blue-bg) 0%,
-    var(--gold-bg) 42%,
-    transparent 88%
-  );
-}
-
 #root {
-  position: relative;
-  z-index: 1;
-  width: min(100%, var(--site-max-width));
-  max-width: 100%;
-  margin: 0 auto;
-  text-align: left;
-  border-inline: 1px solid var(--border);
   min-height: 100svh;
   display: flex;
   flex-direction: column;
-  box-sizing: border-box;
 }
 
-@media (max-width: 768px) {
-  #root {
-    border-inline: none;
-  }
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+::selection {
+  background: var(--gold-light);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
 }
 
 h1,
 h2,
 h3 {
   font-family: var(--heading);
-  font-weight: 600;
+  font-weight: 800;
   color: var(--text-h);
-  letter-spacing: -0.025em;
+  text-transform: uppercase;
+  letter-spacing: 0.005em;
+  text-wrap: balance;
 }
 
-/* Default heading scale — hero blocks override with tighter scope */
 h1 {
-  font-size: 2rem;
-  letter-spacing: -0.03em;
-  line-height: 1.2;
-  margin: 1.25rem 0;
-  @media (max-width: 1024px) {
-    font-size: 1.65rem;
-    margin: 1rem 0;
-  }
+  font-size: clamp(2.2rem, 4.4vw, 3.75rem);
+  line-height: 1.02;
+  margin: 0 0 1.25rem;
 }
+
 h2 {
-  font-size: 24px;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  margin: 0 0 8px;
-  @media (max-width: 1024px) {
-    font-size: 20px;
-  }
+  font-size: clamp(1.45rem, 2.4vw, 2.1rem);
+  line-height: 1.1;
+  margin: 0 0 1rem;
 }
+
 h3 {
   font-size: 1.05rem;
+  font-weight: 700;
   line-height: 1.25;
-  margin: 0 0 6px;
+  letter-spacing: 0.04em;
+  margin: 0 0 0.5rem;
 }
+
 p {
   margin: 0;
 }
 
-code,
-.counter {
-  font-family: var(--mono);
-  display: inline-flex;
-  border-radius: 4px;
+strong {
   color: var(--text-h);
+  font-weight: 700;
 }
 
 code {
+  font-family: var(--mono);
   font-size: 15px;
-  line-height: 135%;
-  padding: 4px 8px;
-  background: var(--code-bg);
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: var(--bone-2);
+  color: var(--text-h);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+  }
 }

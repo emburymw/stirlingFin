@@ -1,4 +1,4 @@
-const BRAND_BLUE = '#003153'
+const BRAND_BLUE = '#0a1822'
 
 /**
  * Recolors green pixels in financeIcon.png and sets the tab favicon.
